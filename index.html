@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMOS LIVING | 现代极简家居</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. 核心变量配置 (黑白+灰蓝) --- */
+        :root {
+            --bg-body: #FAFAFA;       /* 极浅灰白背景，比纯白更有质感 */
+            --bg-section: #FFFFFF;    /* 纯白区块 */
+            --bg-accent: #E8F1F5;     /* 浅蓝背景块 (替代参考图的浅绿) */
+            --primary: #1A1A1A;       /* 近乎黑 */
+            --secondary: #5C6B7F;     /* 高级灰蓝 (文字/次要元素) */
+            --accent: #7B9CB6;        /* 莫兰迪蓝 (按钮/高亮) */
+            --border: #E5E5E5;
+            
+            --font-heading: 'Playfair Display', serif; /* 杂志感衬线体 */
+            --font-body: 'Lato', sans-serif;
+            
+            --container-width: 1280px;
+            --spacing-lg: 100px;
+            --spacing-md: 60px;
+        }
+
+        /* --- 2. 全局重置 --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { width: 100%; height: auto; display: block; object-fit: cover; }
+        
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 2rem; }
+        
+        /* 按钮样式 - 参考图中的实心/空心按钮 */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+            border: 1px solid var(--primary);
+        }
+        .btn-primary:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* --- 3. 导航栏 (Sticky & Minimal) --- */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .nav-inner {
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--secondary);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px;
+            background: var(--primary); transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .nav-icons { display: flex; gap: 20px; color: var(--primary); }
+
+        /* --- 4. Hero Banner (参考图的大图展示) --- */
+        .hero {
+            position: relative;
+            height: 85vh;
+            background-color: #F0F4F6; /* 极淡的蓝灰色 */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        /* 左侧文字区 */
+        .hero-content {
+            width: 40%;
+            padding-left: calc((100% - var(--container-width))/2 + 2rem);
+            z-index: 2;
+        }
+        .hero-label {
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        .hero p {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            max-width: 400px;
+            margin-bottom: 3rem;
+        }
+        
+        /* 右侧图片区 (参考图的重叠效果) */
+        .hero-img {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 65%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=2400&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            /* 切角设计 */
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        /* --- 5. Features (参考图中的图标服务区) --- */
+        .features {
+            padding: var(--spacing-md) 0;
+            background: var(--bg-section);
+            border-bottom: 1px solid var(--border);
+        }
+        .features-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+        .feature-item h4 {
+            margin: 15px 0 5px;
+            font-size: 1rem;
+            font-family: var(--font-heading);
+        }
+        .feature-item p { font-size: 0.85rem; color: #999; }
+        .icon-box {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        /* --- 6. 分类展示 (参考图的网格布局) --- */
+        .categories { padding: var(--spacing-lg) 0; }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .section-title span { color: var(--accent); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem; }
+        
+        /* 复杂网格 - 左大右小 (模仿参考图) */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            grid-template-rows: 300px 300px;
+            gap: 30px;
+        }
+        .grid-item { position: relative; overflow: hidden; cursor: pointer; }
+        .grid-item img { height: 100%; width: 100%; transition: transform 0.6s; }
+        .grid-item:hover img { transform: scale(1.05); }
+        
+        .grid-main { grid-row: span 2; } /* 左侧大图 */
+        
+        .cat-overlay {
+            position: absolute;
+            bottom: 30px; left: 30px;
+            background: #fff;
+            padding: 15px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .cat-overlay h3 { font-family: var(--font-heading); font-size: 1.2rem; }
+        .cat-overlay p { font-size: 0.8rem; color: var(--secondary); margin-top: 5px; }
+
+        /* --- 7. 产品列表 (参考图的商品卡片) --- */
+        .products { padding: var(--spacing-lg) 0; background: #fff; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        .product-card { group: 'product'; }
+        .p-img {
+            background: #F5F5F5;
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .tag {
+            position: absolute; top: 15px; left: 15px;
+            background: var(--primary); color: #fff;
+            padding: 4px 12px; font-size: 0.7rem; text-transform: uppercase;
+            z-index: 2;
+        }
+        .p-actions {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            transform: translateY(100%);
+            transition: 0.3s;
+            display: flex; justify-content: center;
+        }
+        .product-card:hover .p-actions { transform: translateY(0); }
+        .p-btn { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; cursor: pointer; color: var(--primary); }
+        
+        .p-info h3 { font-size: 1.1rem; font-weight: 400; margin-bottom: 5px; }
+        .p-info .price { font-weight: 700; color: var(--secondary); font-size: 0.95rem; }
+        .p-info .price s { color: #ccc; margin-left: 10px; font-weight: 400; font-size: 0.85rem; }
+
+        /* --- 8. 关于/Editorial (参考图的人像介绍板块) --- */
+        .about-section {
+            padding: var(--spacing-lg) 0;
+            background-color: var(--bg-accent); /* 浅蓝背景 */
+        }
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .about-text h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+        .about-text p {
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+        
+        .team-avatars {
+            display: flex; gap: 20px; margin-top: 40px;
+        }
+        .avatar { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; }
+
+        /* --- 9. Footer --- */
+        footer {
+            background: #111;
+            color: #fff;
+            padding: 80px 0 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 60px;
+        }
+        .footer-col h5 { color: #fff; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col p { color: #999; font-size: 0.9rem; margin-bottom: 15px; }
+        .footer-col a { display: block; color: #999; font-size: 0.9rem; margin-bottom: 12px; }
+        .footer-col a:hover { color: #fff; }
+        
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .hero { height: auto; flex-direction: column-reverse; padding-top: 90px; }
+            .hero-content { width: 100%; padding: 4rem 2rem; text-align: center; }
+            .hero-img { position: relative; width: 100%; height: 400px; clip-path: none; }
+            .hero h1 { font-size: 3rem; }
+            
+            .nav-links { display: none; } /* 移动端需配合JS做汉堡菜单 */
+            .bento-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .split-layout { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-inner">
+            <div class="logo">LUMOS.</div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Furniture</a>
+                <a href="#">Lighting</a>
+                <a href="#">About Us</a> <a href="#">Journal</a>
+            </div>
+            <div class="nav-icons">
+                <span>Search</span>
+                <span>Cart (0)</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">2026 Collection</span>
+            <h1>Design for <br>Slow Living.</h1>
+            <p>融合北欧极简与现代美学。在喧嚣的世界中，为您打造一处宁静的栖息之所。</p>
+            <a href="#shop" class="btn btn-primary">Shop Collection</a>
+        </div>
+        <div class="hero-img"></div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="icon-box">✦</div>
+                    <h4>Premium Quality</h4>
+                    <p>选用顶级可持续环保材料</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">✈</div>
+                    <h4>Global Shipping</h4>
+                    <p>全球100+国家极速送达</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">🛡</div>
+                    <h4>5-Year Warranty</h4>
+                    <p>这也是我们对品质的承诺</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories container">
+        <div class="section-header">
+            <div class="section-title">
+                <span>Categories</span>
+                <h2>Browse by Space</h2>
+            </div>
+            <a href="#" style="border-bottom: 1px solid #000; padding-bottom: 3px;">View All Categories →</a>
+        </div>
+        
+        <div class="bento-grid">
+            <div class="grid-item grid-main">
+                <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=2400&auto=format&fit=crop" alt="Living Room">
+                <div class="cat-overlay">
+                    <h3>Living Room</h3>
+                    <p>Sofa, Chairs & Tables</p>
+                </div>
+            </div>
+            <div class="grid-item">
+                <img src="https://images.unsplash.com/photo-1513506003011-3b03c80165bd?q=80&w=2400&auto=format&fit=crop" alt="Lighting">
+                <div class="cat-overlay">
+                    <h3>Lighting</h3>
+                    <p>Pendants & Lamps</p>
+                </div>
+            </div>
+            <div class="grid-item">
+                <img src="https://images.unsplash.com/photo-1522758971460-1d21eed7dc1d?q=80&w=2400&auto=format&fit=crop" alt="Decor">
+                <div class="cat-overlay">
+                    <h3>Home Decor</h3>
+                    <p>Vases & Ceramics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="products">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <span>New Arrivals</span>
+                    <h2>Featured Products</h2>
+                </div>
+                <div class="filter-tabs">
+                    <span style="margin-left:20px; font-weight:700; cursor:pointer">All</span>
+                    <span style="margin-left:20px; color:#999; cursor:pointer">Chairs</span>
+                    <span style="margin-left:20px; color:#999; cursor:pointer">Lamps</span>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="p-img">
+                        <span class="tag">New</span>
+                        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=1000&auto=format&fit=crop" alt="Chair">
+                        <div class="p-actions">
+                            <span class="p-btn">Add to Cart</span>
+                        </div>
+                    </div>
+                    <div class="p-info">
+                        <h3>Velvet Lounge Chair</h3>
+                        <div class="price">$249.00</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="p-img">
+                        <span class="tag" style="background:#5C6B7F">Sale</span>
+                        <img src="https://images.unsplash.com/photo-1507473888900-52e1adad5474?q=80&w=1000&auto=format&fit=crop" alt="Lamp">
+                        <div class="p-actions">
+                            <span class="p-btn">Add to Cart</span>
+                        </div>
+                    </div>
+                    <div class="p-info">
+                        <h3>Nordic Table Lamp</h3>
+                        <div class="price">$89.00 <s>$120.00</s></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="p-img">
+                        <img src="https://images.unsplash.com/photo-1531835551805-16d864c8d311?q=80&w=1000&auto=format&fit=crop" alt="Sofa">
+                        <div class="p-actions">
+                            <span class="p-btn">Add to Cart</span>
+                        </div>
+                    </div>
+                    <div class="p-info">
+                        <h3>Minimalist Grey Sofa</h3>
+                        <div class="price">$899.00</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="p-img">
+                        <img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?q=80&w=1000&auto=format&fit=crop" alt="Vase">
+                        <div class="p-actions">
+                            <span class="p-btn">Add to Cart</span>
+                        </div>
+                    </div>
+                    <div class="p-info">
+                        <h3>Ceramic Art Vase</h3>
+                        <div class="price">$45.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container split-layout">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4f9d?q=80&w=1000&auto=format&fit=crop" alt="Interior Design">
+            </div>
+            <div class="about-text">
+                <span style="color:var(--accent); text-transform:uppercase; letter-spacing:2px; display:block; margin-bottom:15px; font-weight:700;">About Our Philosophy</span>
+                <h2>We curate aesthetic <br>for your daily life.</h2>
+                <p>LUMOS 不仅仅是一个家居品牌，更是一种生活方式的倡导者。我们相信，物品的价值不在于价格，而在于它如何与你的空间对话。</p>
+                <p>从斯德哥尔摩的设计工作室到你的客厅，每一件单品都经过了关于形式与功能的深思熟虑。我们摒弃繁复的装饰，只保留最纯粹的线条。</p>
+                
+                <a href="#" class="btn btn-outline" style="margin-top:20px;">Read Our Story</a>
+
+                <div class="team-avatars">
+                    <div class="avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="Team"></div>
+                    <div class="avatar"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop" alt="Team"></div>
+                    <div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" alt="Team"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="logo" style="margin-bottom:20px;">LUMOS.</h3>
+                    <p>Redefining modern living through minimalist design and sustainable practices.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">New Arrivals</a>
+                    <a href="#">Best Sellers</a>
+                    <a href="#">Furniture</a>
+                    <a href="#">Lighting</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <a href="#">Our Story</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Stay in touch</h5>
+                    <p>Subscribe to receive news and exclusive offers.</p>
+                    <input type="email" placeholder="Your email" style="width:100%; padding:10px; background:#222; border:1px solid #333; color:#fff; margin-bottom:10px;">
+                    <button style="width:100%; padding:10px; background:var(--accent); border:none; color:#fff; font-weight:700; cursor:pointer;">SUBSCRIBE</button>
+                </div>
+            </div>
+            <div style="text-align:center; border-top:1px solid #222; padding-top:30px; font-size:0.8rem; color:#666;">
+                &copy; 2026 LUMOS Living. Design by AI.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
